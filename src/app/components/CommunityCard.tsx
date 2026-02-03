@@ -7,11 +7,16 @@ interface CommunityCardProps {
   members: number;
   image: string;
   onJoin?: () => void;
+  theme?: 'light' | 'dark';
 }
 
-export function CommunityCard({ title, category, categoryIcon, members, image, onJoin }: CommunityCardProps) {
+export function CommunityCard({ title, category, categoryIcon, members, image, onJoin, theme = 'dark' }: CommunityCardProps) {
+  const isDark = theme === 'dark';
+  
   return (
-    <div className="bg-[#1a1a1a] rounded-xl overflow-hidden border border-[#2a2a2a] hover:border-orange-500/30 transition-all group">
+    <div className={`${
+      isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-gray-200'
+    } rounded-xl overflow-hidden border hover:border-orange-500/30 transition-all group`}>
       {/* Image */}
       <div className="relative aspect-[16/9] overflow-hidden">
         <ImageWithFallback
@@ -23,13 +28,13 @@ export function CommunityCard({ title, category, categoryIcon, members, image, o
       
       {/* Content */}
       <div className="p-4">
-        <h3 className="text-white mb-2">{title}</h3>
+        <h3 className={`${isDark ? 'text-white' : 'text-gray-900'} mb-2`}>{title}</h3>
         
         <div className="flex items-center gap-2 mb-4">
-          {categoryIcon && <span className="text-gray-400 text-sm">{categoryIcon}</span>}
-          <span className="text-gray-400 text-sm">{category}</span>
-          <span className="text-gray-600 text-sm">•</span>
-          <span className="text-gray-500 text-sm">{members} members</span>
+          {categoryIcon && <span className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{categoryIcon}</span>}
+          <span className={`text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{category}</span>
+          <span className={`text-sm ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>•</span>
+          <span className={`text-sm ${isDark ? 'text-gray-500' : 'text-gray-500'}`}>{members} members</span>
         </div>
         
         <button 

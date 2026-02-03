@@ -5,13 +5,20 @@ interface PersonCardProps {
   role: string;
   avatar: string;
   onConnect?: () => void;
+  theme?: 'light' | 'dark';
 }
 
-export function PersonCard({ name, role, avatar, onConnect }: PersonCardProps) {
+export function PersonCard({ name, role, avatar, onConnect, theme = 'dark' }: PersonCardProps) {
+  const isDark = theme === 'dark';
+  
   return (
-    <div className="bg-[#1a1a1a] rounded-xl p-6 border border-[#2a2a2a] hover:border-orange-500/30 transition-all flex flex-col items-center">
+    <div className={`${
+      isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-gray-200'
+    } rounded-xl p-6 border hover:border-orange-500/30 transition-all flex flex-col items-center`}>
       {/* Avatar */}
-      <div className="w-20 h-20 rounded-full overflow-hidden mb-4 ring-2 ring-[#2a2a2a]">
+      <div className={`w-20 h-20 rounded-full overflow-hidden mb-4 ring-2 ${
+        isDark ? 'ring-[#2a2a2a]' : 'ring-gray-200'
+      }`}>
         <ImageWithFallback
           src={avatar}
           alt={name}
@@ -20,8 +27,8 @@ export function PersonCard({ name, role, avatar, onConnect }: PersonCardProps) {
       </div>
       
       {/* Name & Role */}
-      <h4 className="text-white text-center mb-1">{name}</h4>
-      <p className="text-gray-500 text-sm text-center mb-4">{role}</p>
+      <h4 className={`${isDark ? 'text-white' : 'text-gray-900'} text-center mb-1`}>{name}</h4>
+      <p className={`${isDark ? 'text-gray-500' : 'text-gray-600'} text-sm text-center mb-4`}>{role}</p>
       
       {/* Connect Button */}
       <button 

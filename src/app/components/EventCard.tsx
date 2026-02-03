@@ -9,11 +9,16 @@ interface EventCardProps {
   attendees: number;
   image: string;
   type?: 'online' | 'in-person';
+  theme?: 'light' | 'dark';
 }
 
-export function EventCard({ title, date, time, location, attendees, image, type = 'in-person' }: EventCardProps) {
+export function EventCard({ title, date, time, location, attendees, image, type = 'in-person', theme = 'dark' }: EventCardProps) {
+  const isDark = theme === 'dark';
+  
   return (
-    <div className="bg-[#1a1a1a] rounded-xl overflow-hidden border border-[#2a2a2a] hover:border-orange-500/30 transition-all group">
+    <div className={`${
+      isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-white border-gray-200'
+    } rounded-xl overflow-hidden border hover:border-orange-500/30 transition-all group`}>
       {/* Image with overlay */}
       <div className="relative aspect-[16/9] overflow-hidden">
         <ImageWithFallback
@@ -43,18 +48,18 @@ export function EventCard({ title, date, time, location, attendees, image, type 
       
       {/* Content */}
       <div className="p-4">
-        <h3 className="text-white mb-3">{title}</h3>
+        <h3 className={`${isDark ? 'text-white' : 'text-gray-900'} mb-3`}>{title}</h3>
         
         <div className="space-y-2 mb-4">
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
+          <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             <Clock size={16} className="text-orange-500" />
             <span>{time}</span>
           </div>
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
+          <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             <MapPin size={16} className="text-orange-500" />
             <span className="line-clamp-1">{location}</span>
           </div>
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
+          <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             <Users size={16} className="text-orange-500" />
             <span>{attendees} attending</span>
           </div>
